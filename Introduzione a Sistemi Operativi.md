@@ -16,6 +16,14 @@ Il sistema operativo è un programma che controlla l'esecuzione di programmi app
 - MicroKernel: solo i servizi critici sono affidati al kernel (gestione CPU e memoria, comunicazione tra processi) -> tutti gli altri servizi sono considerati applicazioni utente (la comunicazione tra essi però è comunque gestita dal kernel)
 - Kernel modulare: funzionalità del kernel aggiunte dinamicamente durante l'avvio o l'esecuzione per mezzo di moduli
 
+#### Servizi offerti da un sistema operativo
+- Interfaccia utente (grafica, touch screen, CLI)
+- Esecuzione dei programmi
+- File system
+- Comunicazione tra processi (in locale o in macchine differenti), attraverso memoria condivisa o scambio di messaggi (attraverso protocolli specifici)
+- Rilevamento ed elaborazione (specifica) degli errori
+- Allocazione e gestione delle risorse -> logging (registrazione delle risorse utilizzate)
+- Protezione (da errori) e sicurezza (da attacchi)
 ### Interrupt
 **Definizione**: Segnale elettrico che notifica alla CPU degli eventi
 **Tipi di interrupt**:

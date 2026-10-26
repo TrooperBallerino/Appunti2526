@@ -29,3 +29,4 @@ Grazie al time sharing gli utenti potrebbero eseguire un tanti programmi, cosa c
 
 Nasce il sistema operativo UNIX, padre dello standard POSIX (adottato da BSD, Linux, MacOS)
 #### Generazione 4 di elaboratori (1980-)
+Dei grandi computer per piccoli sviluppatori
