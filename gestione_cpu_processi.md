@@ -95,3 +95,8 @@ Il sistema operativo deve tenere conto di dover salvare lo stato del processo ch
   - I processi vengono divisi in *periodici* (come controlli periodici) e *aperiodici* (processi generati da un evento sporadico)
 
 ## Concorrenza
+
+### Problemi di Concorrenza
+- Produttore-Consumatore (con varianti (buffer, produttori/consumatori multipli))
+- Cena dei filosofi
+- Scrittori-Lettori
