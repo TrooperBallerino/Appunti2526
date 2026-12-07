@@ -22,7 +22,7 @@ Dipende da:
 - i costi dovuti all'utilizzatore di una politica
 
 ## Crittografia
-![[Pasted image 20261202094646.png]]
+![[crypt1.png]]
 ### Tipi di segretezza
 - **Security by obscurity**: la sicurezza si otterrebbe mantenendo segreti gli algoritmi (poco credibile)
 - **Sicurezza basata su dati**: Si mantengono segrete le chiavi (spazi di chiavi molto grandi, brute force difficile), ma l'algoritmo può essere pubblico 
@@ -47,10 +47,7 @@ Ci sono due macro-categorie di attacchi:
 - **Applicazioni**, possono fornire una base per un attacco
 - **Utente** (l'anello più debole)
 #### Escalation di un attacco
-![[Pasted image 20261203143300.png]]
-
-
-
+![[security1.png]]
 ### Vulnerabilità del software
 #### Errori di programmazione
 - Violazione dei limiti (**buffer overflow**): Fornire al programma dati di dimensioni superiori a quelle previste

@@ -22,9 +22,7 @@ Il binding si categorizza a seconda del momento nel quale avviene:
 	*Spazio di indirizzamento logico*: ogni processo è associato a uno spazio di indirizzamento
 	*Spazio di indirizzamento fisico*: ogni indirizzo logico è associato a un indirizzo fisico ed è l'MMU a occuparsi della traduzione da uno spazio all'altro
 ####  Lo spazio d'indirizzamento di un processo
-![[Pasted image 20261119144535.png]]
-
-
+![[mem_structure.png]]
 ## Allocazione
 *Definizione*: consiste nel reperire e assegnare uno spazio di memoria fisica a un processo (quando viene attivato o quando ne richiede altra)
 Ci sono diversi tipi di allocazione classificate per:
