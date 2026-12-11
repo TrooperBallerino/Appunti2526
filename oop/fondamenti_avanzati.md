@@ -37,6 +37,10 @@ Molto spesso hanno un solo metodo, cosicché siano implementabile attraverso una
 Una classe astratta con due metodi:
 - Metodo astratto
 - Metodo non astratto che utilizza il metodo astratto
+### Static Factory
+In una classe, i costruttori sono privati, ma ci sono metodi statici legati alla creazione
+### Method Factory e Abstract Factory
+La creazione di un oggetto e il suo utilizzo vengono concettualmente separate
 ## Architectural Pattern
 ### Pattern Architetturale MVC
 **MVC** : Model View Controller

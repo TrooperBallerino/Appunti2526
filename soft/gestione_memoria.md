@@ -163,3 +163,44 @@ Un processo/sistema si dice in *thrashing* quando spende più tempo per la pagin
 Crea un concetto di località: le pagine nel working set sono quelle considerate attive e può essere una buona approssimazione delle pagine utili
 Con Δ troppo piccolo rischi di non considerare utili pagine ancora utili
 Con Δ troppo grande rischi di  considerare utili pagine non più utili
+
+## Architetture a livelli di dischi, blocchi e file-system
+Come ogni cosa anche qua abbiamo un architettura a più livelli:
+1. **Livello fisico** (HDD: settori - SSD: pagine/erase blocks)
+2. **Driver**: moduli del kernel che mappano le richieste di accesso a blocchi logici LBA e le traducono in effettivi comandi per la specifica tecnologia (Nel caso di server remoti si occupa di inoltrare le richieste)
+3. **Dispositivo a blocchi** (**LBA logici**): interfaccia esposta sia da dispositivi hardware locali, che da dispositivi virtuali locali, che da dispositivi remoti.
+4. **Strutture del filesystem**: inode, blocchi del filesystem (strutture create durante la formattazione)
+5. **Filesystem** (es. ext4, xfs, ...):  implementano le API di accesso specifiche e le eventuali gestioni di volumi ridondanti, replicati e distribuiti.
+6. **VFS  - Virtual File System**: offre API unificate (read, write, ...)
+7. **Applicazioni**: utilizzano le chiamate alle API
+### Device Driver
+Ogni dispositivo di storage funziona in maniera diversamente, ma in ogni caso deve sempre esporre blocchi da 512 byte o da 4096 byte (4 KB)
+Il livello dei driver si occupa di tradurre le richieste per blocchi logici in richieste per la tecnologia specifica. Questo livello è fornito da:
+- **Driver per hardware**
+- **Software di virtualizzazione locale** (loop devices, volumi LVM, file immagine)
+- **Target iSCSI** (Fibre Channel): il server esporta LBA virtuali, ovvero l'iSCSI espone blocchi logici e on fisici
+### Logical Block Addressing (LBA)
+Livello di astrazione che offre una versione unificata dei dispositivi di storage locali, esponendo blocchi logici numerati (tipicamente di 512 o 4096 bytes)
+Questo livello individua quale dev'essere il device driver a cui effettuare la richiesta
+### Strutture dei File System
+Il filesystem organizza i blocchi logici in strutture interne per mantenere file e dir.
+**Formattazione**: azione preliminare che organizza i blocchi logici già creati dai livelli sottostanti. Si esegue in due momenti distinti:
+- **Formattazione del Disco** (livello device driver): crea le partizioni dello storage, realizzata dai device driver
+- **Formattazione del Filesystem** (livello filesystem): crea il file system all'interno di una partizione creata dalla formattazione del disco:
+	  Crea nella partizione i blocchi del file system e li organizza in strutture dati (inizializzandone alcune)
+##### Esempio *ext4*:
+Blocchi del file system da 4KB (come i blocchi logici), un blocco può contenere:
+- più **inode** (256 B): contiene metadati di un file (gli indici dei blocchi che contengono informazioni del file (proprietario, permessi, timestamp, puntatori ai blocchi dati))
+- un **blocco dati**: contiene dati file o directory
+- parte di una **struttura dati del file system**
+Come struttura di blocchi abbiamo un **block group**, ovvero un insieme di diversi blocchi (una partizione di solito ne ha più di uno, però se è piccolina può anche averne solo uno). Un gruppo id blocchi contiene:
+- **Superblocchi**: formati da più blocchi del file system, contengono informazioni sui file system di qualsiasi partizione (ne esiste uno principale, solitamente trovato ) (non troppo chiaro)
+- **Bitmap degli Inode**: indica gli inode liberi e occupati
+- **Bitmap dei Blocchi**: indica i blocchi liberi e occupati
+- **Tabella degli Inode**: insieme dei blocchi che contengono Inode
+- Altre strutture interne
+### File System
+Il file system implementa il modo in cui si accede ai file e alle directory al suo interno. Se implementa della ridondanza o le scritture incrementali, allora la gestione sarà più complessa.
+Implementa operazioni base che poi verranno unificate dal virtual file system in un API "universale" (nel mondo linux)
+
+

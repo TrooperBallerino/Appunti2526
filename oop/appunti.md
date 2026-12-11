@@ -57,9 +57,7 @@ riduce sempre di più la verbosità del linguaggio Java
 Lezione 19/11
 
 Implementazione di default delle interfacce (non solo più contratti) -> utile per le lambda
-
-## Lezione 03/12
-#### Buone abitudini
+### Buone abitudini
 Design for change: pensare all'implementazione del progetto in modo che non sia rigido e quindi pronto a un possibile cambiamento (molti pattern sono usati per questo)
 final in ogni posto
 implementare toString() a ogni classe
@@ -67,4 +65,6 @@ controllo delle variabile (tirare eccezioni ovunque)
 creare metodi invece di copia-incolla (DRY)
 No magic numbers
 Usare metodi statici per creare gli oggetti invece di *new*
-## Design Pattern
+
+
+Guarda slide ricette per lista delle buone abitudini

@@ -54,10 +54,9 @@ Ci sono due macro-categorie di attacchi:
 **Rischi**: Segmentation fault, l'attaccante prende il controllo della macchina
 - errori tempo-controllo/tempo-utilizzo (**TOCTOU**)
 #### Codice maligno
-- cavalli di troia
-- bombe logiche
-- backdoor
-- virus, worm
-#### Buffer overflow
+- cavalli di troia (*trojan*) : all'apparenza hanno un funzionamento innocuo, ma in realtà segnalano informazioni private al creatore o corrompono dei file (es. spyware, login spoofing, ...)
+- bombe logiche, scattano al verificarsi di una certa condizione (es. un dipendente scompare dai database dei salari)
+- backdoor, una porta viene lasciata aperta in un software cosicché si possano aggirare la protezione del sistema
+- virus e worn, si riproducono autonomamente
 
 
